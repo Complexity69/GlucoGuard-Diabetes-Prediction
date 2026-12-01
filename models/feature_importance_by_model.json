@@ -1,0 +1,104 @@
+{
+  "Logistic Regression": [
+    {
+      "feature": "Glucose",
+      "importance": 1.18348
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.70959
+    },
+    {
+      "feature": "Pregnancies",
+      "importance": 0.3729
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "importance": 0.28773
+    },
+    {
+      "feature": "Age",
+      "importance": 0.18643
+    },
+    {
+      "feature": "Insulin",
+      "importance": 0.04461
+    },
+    {
+      "feature": "BloodPressure",
+      "importance": 0.01461
+    },
+    {
+      "feature": "SkinThickness",
+      "importance": 0.01398
+    }
+  ],
+  "Random Forest": [
+    {
+      "feature": "Glucose",
+      "importance": 0.32497
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.17495
+    },
+    {
+      "feature": "Age",
+      "importance": 0.1326
+    },
+    {
+      "feature": "Insulin",
+      "importance": 0.0981
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "importance": 0.09793
+    },
+    {
+      "feature": "BloodPressure",
+      "importance": 0.05886
+    },
+    {
+      "feature": "Pregnancies",
+      "importance": 0.05675
+    },
+    {
+      "feature": "SkinThickness",
+      "importance": 0.05584
+    }
+  ],
+  "Gradient Boosting": [
+    {
+      "feature": "Glucose",
+      "importance": 0.53583
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.2072
+    },
+    {
+      "feature": "Age",
+      "importance": 0.09815
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "importance": 0.06388
+    },
+    {
+      "feature": "Insulin",
+      "importance": 0.04942
+    },
+    {
+      "feature": "Pregnancies",
+      "importance": 0.03216
+    },
+    {
+      "feature": "BloodPressure",
+      "importance": 0.00774
+    },
+    {
+      "feature": "SkinThickness",
+      "importance": 0.00563
+    }
+  ]
+}
