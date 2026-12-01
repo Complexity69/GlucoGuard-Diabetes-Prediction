@@ -1,0 +1,167 @@
+{
+  "best_model": "Random Forest",
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target": "Outcome",
+  "zero_as_missing": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "test_size": 0.2,
+  "random_state": 42,
+  "dataset_rows": 768,
+  "dataset_columns": 9,
+  "model_files": {
+    "Logistic Regression": "logistic_regression.joblib",
+    "Random Forest": "random_forest.joblib",
+    "Gradient Boosting": "gradient_boosting.joblib"
+  },
+  "model_results": {
+    "Logistic Regression": {
+      "accuracy": 0.7338,
+      "precision": 0.6032,
+      "recall": 0.7037,
+      "f1": 0.6496,
+      "roc_auc": 0.8126,
+      "confusion_matrix": [
+        [
+          75,
+          25
+        ],
+        [
+          16,
+          38
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8241758241758241,
+          "recall": 0.75,
+          "f1-score": 0.7853403141361257,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6031746031746031,
+          "recall": 0.7037037037037037,
+          "f1-score": 0.6495726495726496,
+          "support": 54.0
+        },
+        "accuracy": 0.7337662337662337,
+        "macro avg": {
+          "precision": 0.7136752136752136,
+          "recall": 0.7268518518518519,
+          "f1-score": 0.7174564818543876,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7466818895390324,
+          "recall": 0.7337662337662337,
+          "f1-score": 0.737733470717764,
+          "support": 154.0
+        }
+      },
+      "training_seconds": 0.0213
+    },
+    "Random Forest": {
+      "accuracy": 0.7468,
+      "precision": 0.623,
+      "recall": 0.7037,
+      "f1": 0.6609,
+      "roc_auc": 0.8226,
+      "confusion_matrix": [
+        [
+          77,
+          23
+        ],
+        [
+          16,
+          38
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8279569892473119,
+          "recall": 0.77,
+          "f1-score": 0.7979274611398963,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6229508196721312,
+          "recall": 0.7037037037037037,
+          "f1-score": 0.6608695652173913,
+          "support": 54.0
+        },
+        "accuracy": 0.7467532467532467,
+        "macro avg": {
+          "precision": 0.7254539044597215,
+          "recall": 0.7368518518518519,
+          "f1-score": 0.7293985131786438,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7560717090066641,
+          "recall": 0.7467532467532467,
+          "f1-score": 0.7498681989333036,
+          "support": 154.0
+        }
+      },
+      "training_seconds": 1.752
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.7338,
+      "precision": 0.6512,
+      "recall": 0.5185,
+      "f1": 0.5773,
+      "roc_auc": 0.8128,
+      "confusion_matrix": [
+        [
+          85,
+          15
+        ],
+        [
+          26,
+          28
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.7657657657657657,
+          "recall": 0.85,
+          "f1-score": 0.8056872037914692,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6511627906976745,
+          "recall": 0.5185185185185185,
+          "f1-score": 0.5773195876288659,
+          "support": 54.0
+        },
+        "accuracy": 0.7337662337662337,
+        "macro avg": {
+          "precision": 0.7084642782317201,
+          "recall": 0.6842592592592592,
+          "f1-score": 0.6915033957101675,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7255803069756558,
+          "recall": 0.7337662337662337,
+          "f1-score": 0.7256102474747123,
+          "support": 154.0
+        }
+      },
+      "training_seconds": 0.2047
+    }
+  }
+}
