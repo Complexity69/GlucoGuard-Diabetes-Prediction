@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard | Diabetes Risk Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">✚</span><span>gluco<span class="brand-light">guard</span><small>ML HEALTH LAB</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#predict"><span>◈</span> Risk assessment</a>
+    <a class="nav-item" href="#insights"><span>▥</span> Model insights</a>
+    <a class="nav-item" href="#compare"><span>⇄</span> Compare models</a>
+    <a class="nav-item" href="#batch"><span>⇧</span> Batch analysis</a>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Model online</b><small>Local inference engine</small></div></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">MACHINE LEARNING APPLICATION</span><h1>Diabetes risk explorer</h1></div><div class="top-tag"><span class="pulse"></span> SYSTEM READY</div></header>
+    <section class="hero">
+      <div><span class="hero-kicker">PIMA INDIANS DIABETES DATASET</span><h2>Understand the patterns.<br><em>Explore the prediction.</em></h2>
+      <p>A machine-learning demonstration that turns eight health measurements into an estimated classification — with transparent model performance.</p></div>
+      <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-symbol">✚</div><div class="art-caption">DATA → MODEL → INSIGHT</div></div>
+    </section>
+
+    <section class="stats-grid" id="insights">
+      <article class="stat-card"><span class="stat-icon">◎</span><small>TRAINING RECORDS</small><strong id="dataset-count">768</strong><span class="stat-foot">Pima dataset rows</span></article>
+      <article class="stat-card"><span class="stat-icon">⌁</span><small>SELECTED CLASSIFIER</small><strong class="model-name" id="model-name">Loading…</strong><span class="stat-foot">Currently selected for prediction</span></article>
+      <article class="stat-card"><span class="stat-icon">◷</span><small>TEST ROC-AUC</small><strong id="auc-score">—</strong><span class="stat-foot">Held-out test split</span></article>
+      <article class="stat-card"><span class="stat-icon">▤</span><small>INPUT FEATURES</small><strong>08</strong><span class="stat-foot">Patient measurements</span></article>
+    </section>
+
+    <section class="content-grid" id="predict">
+      <div class="panel form-panel">
+        <div class="panel-heading"><div><span class="section-index">01 / INPUT</span><h3>Patient measurements</h3><p>Enter values to generate a model prediction.</p></div><span class="required-pill">8 REQUIRED FIELDS</span></div>
+        <form id="prediction-form">
+          <div class="algorithm-picker">
+            <label for="model-select">PREDICTION ALGORITHM</label>
+            <select id="model-select" name="model">
+              <option value="Random Forest">Random Forest · Ensemble trees</option>
+              <option value="Logistic Regression">Logistic Regression · Linear classifier</option>
+              <option value="Gradient Boosting">Gradient Boosting · Sequential ensemble</option>
+            </select>
+            <small id="model-hint">Combines multiple decision trees to estimate the class.</small>
+          </div>
+          <div class="form-grid">
+            <label>Pregnancies <span>count</span><input type="number" name="Pregnancies" min="0" max="20" step="1" value="2" required></label>
+            <label>Glucose <span>mg/dL</span><input type="number" name="Glucose" min="0" max="300" step="any" value="120" required></label>
+            <label>Blood pressure <span>mm Hg</span><input type="number" name="BloodPressure" min="0" max="200" step="any" value="70" required></label>
+            <label>Skin thickness <span>mm</span><input type="number" name="SkinThickness" min="0" max="100" step="any" value="20" required></label>
+            <label>Insulin <span>mu U/mL</span><input type="number" name="Insulin" min="0" max="1000" step="any" value="80" required></label>
+            <label>BMI <span>kg/m²</span><input type="number" name="BMI" min="0" max="80" step="any" value="30" required></label>
+            <label>Diabetes pedigree <span>function</span><input type="number" name="DiabetesPedigreeFunction" min="0" max="3" step="any" value="0.45" required></label>
+            <label>Age <span>years</span><input type="number" name="Age" min="1" max="120" step="1" value="33" required></label>
+          </div>
+          <div id="form-error" class="error-box" hidden></div>
+          <button class="primary-btn" type="submit"><span>Run prediction</span><b>↗</b></button>
+          <p class="form-note">Your entered values are processed locally by this application.</p>
+        </form>
+      </div>
+      <div class="panel result-panel">
+        <div class="panel-heading"><div><span class="section-index">02 / OUTPUT</span><h3>Prediction result</h3><p>Model-estimated class and probability.</p></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div id="empty-result" class="empty-state"><div class="empty-icon">⌁</div><h4>Awaiting measurements</h4><p>Complete the form and run the model to see the result here.</p></div>
+        <div id="prediction-result" hidden>
+          <div id="result-badge" class="result-badge">RESULT</div>
+          <div class="chosen-model">MODEL USED <b id="result-model">—</b></div>
+          <div id="result-title" class="result-title">—</div>
+          <p id="result-description" class="result-description"></p>
+          <div class="probability-row"><span>Positive-class probability</span><b id="probability-value">0%</b></div>
+          <div class="meter"><div id="probability-meter"></div></div>
+          <div class="result-foot"><span>MODEL THRESHOLD</span><b>50%</b></div>
+          <div class="disclaimer">ⓘ Educational use only. This result is not a diagnosis or a substitute for professional medical advice.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel chart-panel">
+        <div class="panel-heading"><div><span class="section-index">03 / PERFORMANCE</span><h3>Classifier comparison</h3><p>Metrics calculated on the same held-out test set.</p></div></div>
+        <div class="chart-wrap"><canvas id="comparison-chart"></canvas></div>
+        <div class="metric-legend"><span><i class="legend-a"></i> Accuracy</span><span><i class="legend-b"></i> ROC-AUC</span><span><i class="legend-c"></i> F1 score</span></div>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-heading"><div><span class="section-index">04 / EXPLAINABILITY</span><h3>Feature importance</h3><p>Relative influence in the selected classifier.</p></div></div>
+        <div class="chart-wrap"><canvas id="importance-chart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="panel comparison-detail" id="compare">
+      <div class="panel-heading"><div><span class="section-index">05 / MODEL LAB</span><h3>Compare all algorithms</h3><p>Side-by-side evaluation on the same stratified 20% test split.</p></div><span class="required-pill">3 MODELS · SAME TEST SET</span></div>
+      <div class="table-scroll"><table class="model-table"><thead><tr><th>Algorithm</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 score</th><th>ROC-AUC</th><th>Train time</th></tr></thead><tbody id="model-table-body"><tr><td colspan="7">Loading model evaluation…</td></tr></tbody></table></div>
+      <div class="comparison-bottom">
+        <div><h4>Confusion matrix</h4><label class="select-label" for="matrix-model">Inspect model</label><select id="matrix-model"></select><div id="confusion-matrix" class="matrix-grid"></div><p class="matrix-caption">Rows = actual class · Columns = predicted class</p></div>
+        <div class="best-model-note" id="best-model-note"><span class="section-index">TOP ROC-AUC</span><h4>Finding the strongest discriminator</h4><p>Loading evaluation summary…</p></div>
+      </div>
+    </section>
+
+    <section class="content-grid batch-history-grid">
+      <div class="panel" id="batch">
+        <div class="panel-heading"><div><span class="section-index">06 / BATCH TOOL</span><h3>CSV batch analysis</h3><p>Predict outcomes for multiple rows at once.</p></div></div>
+        <form id="batch-form" class="upload-area">
+          <div class="upload-icon">⇧</div><label for="csv-file">Choose a CSV file</label><p>Must contain the eight feature columns. Up to 1,000 rows.</p>
+          <select id="batch-model" aria-label="Algorithm for batch prediction"><option value="Random Forest">Random Forest</option><option value="Logistic Regression">Logistic Regression</option><option value="Gradient Boosting">Gradient Boosting</option></select>
+          <input type="file" id="csv-file" name="file" accept=".csv" required>
+          <button class="secondary-btn" type="submit">Upload & download results ↗</button>
+          <div id="batch-message" class="small-message"></div>
+          <a class="template-link" href="/static/sample_batch.csv" download>Download sample CSV format</a>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><span class="section-index">07 / RECENT ACTIVITY</span><h3>Prediction history</h3><p>Recent predictions during this server session.</p></div><button id="clear-history" class="text-btn">Clear</button></div>
+        <div id="history-list" class="history-list"><div class="history-empty">No predictions yet.</div></div>
+      </div>
+    </section>
+    <footer><span>GLUCOGUARD · MACHINE LEARNING COURSE PROJECT</span><span>Built with Python · Flask · Scikit-learn</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
